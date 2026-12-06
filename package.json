@@ -1,0 +1,21 @@
+{
+  "name": "stylestore",
+  "version": "1.0.0",
+  "description": "Fashion E-commerce & Multi-Branch Retail Automation System",
+  "private": true,
+  "scripts": {
+    "mongo:start": "ss -tulpn | grep -q 27017 || ~/.local/mongodb/bin/mongod --dbpath ~/.local/mongodb/data --logpath ~/.local/mongodb/log/mongod.log --fork || true",
+    "back": "npm run mongo:start && cd back && npm run dev",
+    "front": "cd front && npm run dev",
+    "server": "npm run mongo:start && cd back && npm run dev",
+    "client": "cd front && npm run dev",
+    "dev": "npm run mongo:start && concurrently \"cd back && npm run dev\" \"cd front && npm run dev\"",
+    "build": "cd front && npm run build",
+    "seed": "npm run mongo:start && cd back && npm run seed",
+    "test": "npm run mongo:start && cd back && node test_phase2.js && node test_phase5_audit.js",
+    "install:all": "cd back && npm install && cd ../front && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
