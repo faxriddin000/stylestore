@@ -1,0 +1,18 @@
+{
+  "name": "stylestore",
+  "version": "1.0.0",
+  "description": "Fashion E-commerce & Multi-Branch Retail Automation System",
+  "private": true,
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "cd client && npm run build",
+    "seed": "cd server && npm run seed",
+    "test": "cd server && node test_phase2.js && node test_phase5_audit.js",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
