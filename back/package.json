@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "seed": "node src/seed.js"
+    "build": "echo 'Backend ready'",
+    "seed": "node seed.js"
   },
   "engines": {
     "node": ">=18.0.0"
