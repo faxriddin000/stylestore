@@ -1,0 +1,8 @@
+{
+  "appId": "uz.stylestore.app",
+  "appName": "StyleStore",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

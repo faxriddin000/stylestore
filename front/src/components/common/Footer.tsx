@@ -185,6 +185,9 @@ export const Footer: React.FC = () => {
             <span className="hover:text-[#D2CF9A] cursor-pointer transition-colors">Privacy Policy</span>
             <span className="hover:text-[#D2CF9A] cursor-pointer transition-colors">Terms of Service</span>
             <span className="hover:text-[#D2CF9A] cursor-pointer transition-colors">Payment Security</span>
+            <Link to="/server-settings" className="hover:text-[#D2CF9A] transition-colors">
+              Server
+            </Link>
 
             {/* Subtle, Discreet Admin Access Link */}
             <Link

@@ -19,6 +19,7 @@ import { FavoritesPage } from './pages/FavoritesPage';
 import { BranchesPage } from './pages/BranchesPage';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 import { ProfilePage, OrdersPage } from './pages/AccountPages';
+import { ServerSettingsPage } from './pages/ServerSettingsPage';
 
 // Admin Components & Pages
 import { AdminProtectedRoute } from './components/admin/AdminProtectedRoute';
@@ -109,6 +110,7 @@ export const App: React.FC = () => {
                         <Route path="/register" element={<RegisterPage />} />
                         <Route path="/profile" element={<ProfilePage />} />
                         <Route path="/orders" element={<OrdersPage />} />
+                        <Route path="/server-settings" element={<ServerSettingsPage />} />
                         <Route path="*" element={<Navigate to="/" replace />} />
                       </Routes>
                     </main>

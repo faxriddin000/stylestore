@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth, SendOtpResult } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { OtpInput, emptyOtp, OTP_LENGTH } from '../components/common/OtpInput';
+import { GoogleAuthButton } from '../components/common/GoogleAuthButton';
 import { ShieldCheck, ArrowRight, ArrowLeft, Loader2, RotateCw } from 'lucide-react';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -151,8 +152,8 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#D2CF9A] min-h-[75vh] flex items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md bg-[#323D25] border border-[#28301C] p-8 sm:p-10 shadow-2xl space-y-8 animate-in fade-in text-[#D2CF9A]">
+    <div className="bg-[#D2CF9A] min-h-[75vh] flex items-center justify-center px-3 sm:px-4 py-10 sm:py-16">
+      <div className="w-full max-w-md bg-[#323D25] border border-[#28301C] p-6 sm:p-10 shadow-2xl space-y-6 sm:space-y-8 animate-in fade-in text-[#D2CF9A]">
         <div className="text-center space-y-2">
           <span className="text-[10px] uppercase tracking-[0.25em] text-[#9A7E3B] font-bold font-nav">
             {t('otp_portal_tag')}
@@ -209,6 +210,20 @@ export const LoginPage: React.FC = () => {
               <span>{sending ? t('otp_sending') : t('otp_send_code')}</span>
               {!sending ? <ArrowRight size={14} /> : null}
             </button>
+
+            <div className="relative flex items-center py-1">
+              <div className="flex-grow border-t border-[#28301C]" />
+              <span className="flex-shrink mx-3 text-[10px] uppercase tracking-widest text-[#9A7E3B] font-nav font-semibold">
+                OR
+              </span>
+              <div className="flex-grow border-t border-[#28301C]" />
+            </div>
+
+            <GoogleAuthButton
+              disabled={sending}
+              onSuccess={() => navigate(from, { replace: true })}
+              onError={(msg) => setError(msg)}
+            />
           </form>
         ) : (
           <form

@@ -70,19 +70,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const subtitleColor = 'text-[#9A7E3B]';
   const hoverTitleColor = 'group-hover:text-[#9A7E3B]';
 
-  const emblemSize = variant === 'footer' ? 42 : variant === 'hero' ? 56 : 36;
+  const emblemSize = variant === 'footer' ? 42 : variant === 'hero' ? 56 : 32;
 
   return (
-    <Link to="/" className={`inline-flex items-center space-x-3 group select-none whitespace-nowrap ${className}`}>
+    <Link to="/" className={`inline-flex items-center space-x-2 sm:space-x-3 group select-none whitespace-nowrap ${className}`}>
       <BrandEmblemSvg size={emblemSize} primaryColor={primaryColor} secondaryColor={secondaryColor} />
       <div className="flex flex-col items-start leading-none">
         <span
-          className={`font-serif text-xl sm:text-2xl font-semibold tracking-[0.22em] ${titleColor} transition-colors duration-300 ${hoverTitleColor}`}
+          className={`font-serif text-base sm:text-2xl font-semibold tracking-[0.14em] sm:tracking-[0.22em] ${titleColor} transition-colors duration-300 ${hoverTitleColor}`}
         >
           STYLESTORE
         </span>
         <span
-          className={`text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.32em] font-nav font-semibold mt-1 ${subtitleColor} transition-colors duration-300`}
+          className={`text-[7px] sm:text-[9.5px] uppercase tracking-[0.18em] sm:tracking-[0.32em] font-nav font-semibold mt-0.5 sm:mt-1 ${subtitleColor} transition-colors duration-300`}
         >
           Haute Couture • Atelier
         </span>

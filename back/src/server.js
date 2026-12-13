@@ -32,7 +32,15 @@ app.use(
 );
 
 // Dynamic CORS configuration supporting local dev, comma-separated CLIENT_URLs, and Vercel/Render deployments
-const defaultOrigins = ['http://localhost:5173', 'http://localhost:3000', 'http://127.0.0.1:5173'];
+const defaultOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173',
+  // Capacitor Android / iOS mobile app (APK) origins
+  'https://localhost',
+  'http://localhost',
+  'capacitor://localhost',
+];
 const clientUrls = process.env.CLIENT_URL
   ? process.env.CLIENT_URL.split(',').map((url) => url.trim().replace(/\/$/, ''))
   : [];

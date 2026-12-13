@@ -141,21 +141,21 @@ export const Navbar: React.FC = () => {
             : 'bg-[#323D25] border-b border-[#28301C]/80 py-1'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 sm:h-22 transition-all duration-300">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 transition-all duration-300 gap-1 sm:gap-2">
             {/* Mobile menu trigger */}
-            <div className="flex items-center lg:hidden mr-3">
+            <div className="flex items-center lg:hidden mr-0.5 sm:mr-2 flex-shrink-0">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-[#D2CF9A] hover:text-[#9A7E3B] transition-colors"
+                className="p-1.5 sm:p-2 text-[#D2CF9A] hover:text-[#9A7E3B] transition-colors"
                 aria-label="Toggle Navigation Menu"
               >
-                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
 
             {/* Bespoke SVG Emblem & Wordmark Brand Logo */}
-            <div className="flex-shrink-0 flex items-center">
+            <div className="flex-shrink-0 flex items-center min-w-0">
               <BrandLogo variant="navbar" inverted={true} />
             </div>
 
@@ -184,35 +184,35 @@ export const Navbar: React.FC = () => {
             </nav>
 
             {/* Action Controls & Compact <select> Language Switcher */}
-            <div className="flex items-center space-x-3 sm:space-x-5 whitespace-nowrap">
+            <div className="flex items-center space-x-1 sm:space-x-4 whitespace-nowrap flex-shrink-0">
               {/* Compact Minimalist <select> Dropdown Language Switcher */}
               <div className="relative inline-flex items-center">
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as Language)}
-                  className="appearance-none bg-[#28301C] text-[#D2CF9A] border border-[#9A7E3B]/40 rounded-none py-1.5 pl-3 pr-7 text-[11px] font-nav font-bold tracking-wider uppercase cursor-pointer hover:border-[#9A7E3B] focus:outline-none transition-colors"
+                  className="appearance-none bg-[#28301C] text-[#D2CF9A] border border-[#9A7E3B]/40 rounded-none py-1 pl-2 pr-5 sm:py-1.5 sm:pl-3 sm:pr-7 text-[10px] sm:text-[11px] font-nav font-bold tracking-wider uppercase cursor-pointer hover:border-[#9A7E3B] focus:outline-none transition-colors"
                   aria-label="Select interface language"
                 >
                   <option value="UZ" className="bg-[#28301C] text-[#D2CF9A]">UZ</option>
                   <option value="RU" className="bg-[#28301C] text-[#D2CF9A]">RU</option>
                   <option value="EN" className="bg-[#28301C] text-[#D2CF9A]">EN</option>
                 </select>
-                <ChevronDown size={12} className="absolute right-2 text-[#9A7E3B] pointer-events-none" />
+                <ChevronDown size={11} className="absolute right-1.5 sm:right-2 text-[#9A7E3B] pointer-events-none" />
               </div>
 
               {/* Live Search Toggle */}
               <div className="relative" ref={searchRef}>
                 <button
                   onClick={() => setSearchOpen(!searchOpen)}
-                  className="p-2 text-[#D2CF9A] hover:text-[#9A7E3B] hover:scale-105 transition-all"
+                  className="p-1.5 sm:p-2 text-[#D2CF9A] hover:text-[#9A7E3B] hover:scale-105 transition-all"
                   aria-label="Search Collection"
                 >
-                  <Search size={19} />
+                  <Search size={18} />
                 </button>
 
                 {/* Search Popover in Rich Forest Olive (#323D25) */}
                 {searchOpen && (
-                  <div className="absolute right-0 top-12 w-80 sm:w-96 bg-[#323D25] border border-[#28301C] shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2">
+                  <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-24 sm:top-12 w-auto sm:w-96 bg-[#323D25] border border-[#28301C] shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2">
                     <form onSubmit={handleSearchSubmit} className="relative">
                       <input
                         type="text"
@@ -276,12 +276,12 @@ export const Navbar: React.FC = () => {
               {/* Favorites Icon */}
               <Link
                 to="/favorites"
-                className="p-2 text-[#D2CF9A] hover:text-[#9A7E3B] hover:scale-105 transition-all relative"
+                className="p-1.5 sm:p-2 text-[#D2CF9A] hover:text-[#9A7E3B] hover:scale-105 transition-all relative"
                 aria-label="Wishlist"
               >
-                <Heart size={19} />
+                <Heart size={18} />
                 {favoritesCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#9A7E3B] text-[#28301C] text-[9px] font-bold rounded-full flex items-center justify-center font-sans shadow-sm border border-[#28301C]">
+                  <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#9A7E3B] text-[#28301C] text-[9px] font-bold rounded-full flex items-center justify-center font-sans shadow-sm border border-[#28301C]">
                     {favoritesCount}
                   </span>
                 )}
@@ -290,12 +290,12 @@ export const Navbar: React.FC = () => {
               {/* Cart Icon */}
               <Link
                 to="/cart"
-                className="p-2 text-[#D2CF9A] hover:text-[#9A7E3B] hover:scale-105 transition-all relative"
+                className="p-1.5 sm:p-2 text-[#D2CF9A] hover:text-[#9A7E3B] hover:scale-105 transition-all relative"
                 aria-label="Shopping Bag"
               >
-                <ShoppingBag size={19} />
+                <ShoppingBag size={18} />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 bg-[#9A7E3B] text-[#28301C] text-[9px] font-bold rounded-full flex items-center justify-center font-sans shadow-sm border border-[#28301C]">
+                  <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#9A7E3B] text-[#28301C] text-[9px] font-bold rounded-full flex items-center justify-center font-sans shadow-sm border border-[#28301C]">
                     {cartCount}
                   </span>
                 )}
@@ -374,9 +374,9 @@ export const Navbar: React.FC = () => {
                 ) : (
                   <Link
                     to="/login"
-                    className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#9A7E3B] text-[#28301C] text-[10px] font-nav font-bold uppercase tracking-nav hover:bg-[#AB8C42] transition-all duration-300 shadow-sm"
+                    className="flex items-center space-x-1.5 px-2.5 sm:px-3.5 py-1.5 bg-[#9A7E3B] text-[#28301C] text-[10px] font-nav font-bold uppercase tracking-nav hover:bg-[#AB8C42] transition-all duration-300 shadow-sm"
                   >
-                    <UserIcon size={13} />
+                    <UserIcon size={14} />
                     <span className="hidden sm:inline">{t('nav_sign_in')}</span>
                   </Link>
                 )}

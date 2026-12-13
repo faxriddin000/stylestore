@@ -36,8 +36,8 @@ This guide covers deploying the **STYLESTORE** monorepo in a production setup:
 | `JWT_SECRET` | Yes | Secret key for access tokens | Random string (e.g. `openssl rand -hex 32`) |
 | `JWT_REFRESH_SECRET` | Yes | Secret key for refresh tokens | Random string (e.g. `openssl rand -hex 32`) |
 | `CLIENT_URL` | Yes | Allowed frontend origin(s) for CORS | `https://your-stylestore.vercel.app` (supports comma-separated URLs) |
-| `TELEGRAM_BOT_TOKEN` | Optional | Telegram Bot token for admin alerts | `9070434470:AAETTjJqPXvguJWTkDKUNUKq8G-C5mfvxuU` |
-| `TELEGRAM_ADMIN_CHAT_ID` | Optional | Admin chat ID to receive alerts | `8990136215` |
+| `TELEGRAM_BOT_TOKEN` | Optional | Telegram Bot token for admin alerts | `123456789:ABCdef...` (BotFather bergan token) |
+| `TELEGRAM_ADMIN_CHAT_ID` | Optional | Admin chat ID to receive alerts | `123456789` (sizning chat ID) |
 
 ---
 

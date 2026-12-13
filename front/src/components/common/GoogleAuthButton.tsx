@@ -80,16 +80,16 @@ export const GoogleAuthButton: React.FC<GoogleAuthButtonProps> = ({
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
   const label =
-    language === 'uz'
+    language === 'UZ'
       ? 'Google orqali kirish'
-      : language === 'ru'
+      : language === 'RU'
       ? 'Войти через Google'
       : 'Continue with Google';
 
   const fallbackNotice =
-    language === 'uz'
+    language === 'UZ'
       ? "Google OAuth hali sozlanmagan (.env faylida VITE_GOOGLE_CLIENT_ID ni kiriting)."
-      : language === 'ru'
+      : language === 'RU'
       ? 'Google OAuth ещё не настроен (укажите VITE_GOOGLE_CLIENT_ID в .env).'
       : 'Google OAuth is not configured yet (add VITE_GOOGLE_CLIENT_ID in .env).';
 
